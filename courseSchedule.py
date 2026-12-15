@@ -51,5 +51,30 @@ def findOrder(numCourses, prerequisites):
     return order if len(order) == numCourses else []
 
 
-print(findOrder(1, []))
-# print(findOrder(4, [[1,0],[2,0],[3,1],[3,2]]))
+def findOrder2(numCourses, prerequisites):
+    graph = defaultdict(list)
+    indegree = [0] * numCourses
+
+    for course, pre in prerequisites:
+        graph[pre].append(course)
+        indegree[course] +=1
+    
+    queue = deque(i for i in range(numCourses) if indegree[i] == 0)
+    output = []
+
+    while queue:
+        curr = queue.popleft()
+        output.append(curr)
+
+        for nxt in graph[curr]:
+            indegree[nxt] -=1
+
+            if indegree[nxt] == 0:
+                queue.append(nxt)
+    
+    return output if len(output) == numCourses else []
+
+
+
+print(findOrder2(1, []))
+#print(findOrder2(4, [[1,0],[2,0],[3,1],[3,2]]))

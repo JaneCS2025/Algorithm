@@ -20,22 +20,31 @@ def group_anagrams(strs):
 strs = ["eat","tea","tan","ate","nat","bat"]
 strs2 = [""]
 
-def group_anagrams1(strs):
-  groups = {}
-
-  for word in strs:
-    count = Counter(word)
-
-    key = tuple(count[chr(ord('a')+i)] for i in range(26))
-
-    if key not in groups:
-      groups[key] = []
-    
-    groups[key].append(word)
+# def group_anagrams1(strs):
+#   group = defaultdict(list)
+#   for word in strs:
+#     key = ''.join(sorted(word))
+#     group[key].append(word)
+#   return list(group.values())
   
-  return list(groups.values())
-
-
+# Time: O(n * k log k)
+# Space: O(n * k)
 
 # Time complexity - O(n * k) - k is how many letters in a word
-print(group_anagrams1(strs))
+
+
+def group_anagrams1(strs):
+  group = {}
+  for word in strs:
+    count = Counter(word)
+  
+    key = tuple(count[chr(ord('a')+i)] for i in range(26))
+    
+    if key not in group:
+       group[key] = []
+    
+    group[key].append(word)
+  
+  return list(group.values())
+
+print(group_anagrams1(strs2))

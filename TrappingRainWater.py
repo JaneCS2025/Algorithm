@@ -27,5 +27,23 @@ def trap(height):
     return water
 
 
-print(trap([0,1,0,2,1,0,1,3,2,1,2,1]))
-print(trap([4,2,0,3,2,5]))
+def trap1(height):
+    lp,rp = 0, len(height)-1
+    leftmax = rightmax = 0
+    total = 0
+
+    while lp < rp:
+        if height[lp] < height[rp]:
+            leftmax = max(leftmax, height[lp])
+            total += leftmax - height[lp]
+            lp +=1
+
+        else:
+            rightmax = max(rightmax, height[rp])
+            total += rightmax - height[rp]
+            rp -=1
+    return total 
+
+
+print(trap1([0,1,0,2,1,0,1,3,2,1,2,1]))
+print(trap1([4,2,0,3,2,5]))
