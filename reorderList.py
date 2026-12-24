@@ -15,31 +15,28 @@ def reorderList(head):
         slow = slow.next
         fast = fast.next.next
 
-    # 2. cut, then reverse second half. 1->2->3->4->5->None
-                                        # 2nd Cur 4->None    nxt 5
-                                        # prev None 
 
     second = slow.next
     slow.next = None
 
     prev = None
-    cur = second
+    cur = second      # 3-> 4-> None      prev: 3->None   curr: 4->None   prev: 4->3->None
     while cur:           
         nxt = cur.next
         cur.next = prev   
         prev = cur
         cur = nxt
-    second = prev
+    second = prev # 4->3->None
 
     # 3. merge alternately
-    first = head
-    while second:               
-        n1 = first.next
-        n2 = second.next
-        first.next = second
-        second.next = n1
+    first = head # 1->2->3->4->None
+    while second:   # 4->3->None            
+        n1 = first.next #2
+        n2 = second.next #3
+        first.next = second #1->4->2->3
+        second.next = n1 
         first = n1
-        second = n2
+        second = n2 
 
 
 def build(values):
