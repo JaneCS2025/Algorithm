@@ -34,7 +34,8 @@ def characterReplacement(s, k):
     
     return best
 
-
+#Time O(n)
+#Space O(1)
 
 print(characterReplacement("ABAB", 2)) #4 - window size
 print(characterReplacement("AABABBA", 1)) #4 - window size
