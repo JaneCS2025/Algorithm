@@ -3,15 +3,15 @@ s = "anagram", t = "nagaram"  →  True
 s = "rat",     t = "car"      →  False
 
 '''
-# Way1
-def checkAnagram(s,t):
-  if len(s) !=len(t):
-    return False
-  return sorted(s) == sorted(t)
+# # Way1
+# def checkAnagram(s,t):
+#   if len(s) !=len(t):
+#     return False
+#   return sorted(s) == sorted(t)
 
-# Time O(nlogn) Space O(1)
-print(checkAnagram("anagram", "nagaram")) 
-print(checkAnagram("rat", "car")) 
+# # Time O(nlogn) Space O(1)
+# print(checkAnagram("anagram", "nagaram")) 
+# print(checkAnagram("rat", "car")) 
 
 from collections import Counter
 
@@ -19,6 +19,7 @@ from collections import Counter
 def checkAnagram2(s,t):
    if len(s) != len(t):
       return False
+      
    return Counter(s) == Counter(t)
 
 print(checkAnagram2("anagram", "nagaram")) 

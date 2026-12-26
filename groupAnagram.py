@@ -17,16 +17,26 @@ def group_anagrams(strs):
 
 # print(group_anagrams(["eat", "tea", "tan", "ate", "nat", "bat"]))
 
-strs = ["eat","tea","tan","ate","nat","bat"]
-strs2 = [""]
+def group_anagrams2(strs):
+  result = defaultdict(list)
+   
+  for char in strs:
+    key = ''.join(sorted(char))
+    
+    result[key].append(char)
 
-# def group_anagrams1(strs):
-#   group = defaultdict(list)
-#   for word in strs:
-#     key = ''.join(sorted(word))
-#     group[key].append(word)
-#   return list(group.values())
-  
+  return list(result.values())
+
+
+
+strs = ["eat","tea","tan","ate","nat","bat"]
+strs2 = ["a"]
+strs3 = [""]
+
+# print(group_anagrams2(strs))
+# print(group_anagrams2(strs2))
+# print(group_anagrams2(strs3))
+
 # Time: O(n * k log k)
 # Space: O(n * k)
 
@@ -47,4 +57,5 @@ def group_anagrams1(strs):
   
   return list(group.values())
 
+print(group_anagrams1(strs))
 print(group_anagrams1(strs2))
