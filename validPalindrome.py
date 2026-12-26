@@ -38,7 +38,10 @@ def isPalindrome2(s):
     s = ''.join(ch.lower() for ch in s if ch.isalnum())
     return s == s[::-1]
 
-print(isPalindrome2("A man, a plan, a canal: Panama"))
-print(isPalindrome2("race a car"))
 
-    
+def isPalindrome3(s):
+    s = ''.join(ch.lower() for ch in s if ch.isalnum())
+    return s==s[::-1]
+
+# print(isPalindrome2("A man, a plan, a canal: Panama"))
+# print(isPalindrome2("race a car"))
