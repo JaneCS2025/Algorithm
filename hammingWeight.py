@@ -29,7 +29,6 @@ Explanation:
 
 The input binary string 1111111111111111111111111111101 has a total of thirty set bits.
 
-
 """
 
 def hammingWeight(n):
