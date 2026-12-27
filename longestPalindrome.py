@@ -1,3 +1,16 @@
+"""
+Example 1:
+
+Input: s = "babad"
+Output: "bab"
+Explanation: "aba" is also a valid answer.
+Example 2:
+
+Input: s = "cbbd"
+Output: "bb"
+
+"""
+
 def longestPalindrome2(s:str) -> str:
     best = ""
 
@@ -16,7 +29,7 @@ def longestPalindrome2(s:str) -> str:
             best = even
 
     return best
-        
 
-print(longestPalindrome2("babad"))  # bab
-print(longestPalindrome2("cbbd")) 
+        
+print(longestPalindrome3("babad"))  #bab
+print(longestPalindrome3("cbbd")) #bb 
