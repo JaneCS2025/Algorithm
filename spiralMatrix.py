@@ -26,19 +26,22 @@ def spiralOrder(matrix):
         right -=1
 
         #right to left
-
-        for c in range(right, left-1, -1):
-            res.append(matrix[bottom][c])
-        
-        bottom-=1
+        if top <= bottom:
+            for c in range(right, left-1, -1):
+                res.append(matrix[bottom][c])
+            
+            bottom-=1
 
         #bottom to top
-        for r in range(bottom, top-1, -1):
-            res.append(matrix[r][left])
-        
-        left +=1
+        if left <= right:
+            for r in range(bottom, top-1, -1):
+                res.append(matrix[r][left])
+            
+            left +=1
     
     return res
 
 print(spiralOrder([[1,2,3],[4,5,6],[7,8,9]]))
 print(spiralOrder([[5,1,9,11],[2,4,8,10],[13,3,6,7],[15,14,12,16]]))
+print(spiralOrder([[1,2,3]]))
+print(spiralOrder([[1],[2],[3]]))
