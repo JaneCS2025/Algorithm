@@ -25,7 +25,7 @@ def validTree(n, edges):
         graph[b].append(a)
     
     seen = {0}
-    q = deque{[0]}
+    q = deque([0])
     while q:
         node = q.popleft()
         for nxt in graph[node]:
